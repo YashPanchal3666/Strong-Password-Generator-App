@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGen | Professional Password Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <main id="main-screen" class="app-container">
+        <header class="hero-section">
+            <div class="logo-container">
+                <div class="shield-icon">🛡️</div>
+            </div>
+            <h1>Secure Password Generator</h1>
+            <p>Create strong, unique, and secure passwords instantly</p>
+        </header>
+
+        <section class="generator-card">
+            <div class="display-container">
+                <input type="text" id="password-display" readonly placeholder="P@ssw0rd123!">
+                <button id="copy-btn" title="Copy to Clipboard">📋</button>
+            </div>
+
+            <div class="strength-meter">
+                <div id="strength-bar" class="bar"></div>
+                <span id="strength-text">Strength: --</span>
+            </div>
+
+            <div class="controls">
+                <div class="range-group">
+                    <label>Length: <span id="length-val">16</span></label>
+                    <input type="range" id="length-slider" min="8" max="32" value="16">
+                </div>
+
+                <div class="settings-grid">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="upper" checked>
+                        <span class="slider"></span>
+                        Uppercase
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="lower" checked>
+                        <span class="slider"></span>
+                        Lowercase
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="slider"></span>
+                        Numbers
+                    </label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="symbols" checked>
+                        <span class="slider"></span>
+                        Symbols
+                    </label>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="primary-cta">Generate Password</button>
+            <button id="view-history-btn" class="secondary-cta">View Password History</button>
+        </section>
+
+        <footer class="feature-footer">
+            <div class="feature"><span class="icon">🔐</span> Strong Encryption</div>
+            <div class="feature"><span class="icon">⚡</span> Instant Generation</div>
+            <div class="feature"><span class="icon">📁</span> Password History</div>
+        </footer>
+    </main>
+
+    <section id="history-screen" class="app-container hidden">
+    <header class="history-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+        <button id="back-btn" style="background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 10px 15px; border-radius: 12px; cursor: pointer; transition: 0.3s;">
+            ←
+        </button>
+        <h2 style="font-size: 1.3rem; font-weight: 600;">Password Vault</h2>
+        <div class="shield-small" style="font-size: 1.5rem; filter: drop-shadow(0 0 10px var(--accent-cyan));">🛡️</div>
+    </header>
+
+    <div class="search-bar" style="margin-bottom: 1.5rem;">
+        <input type="text" id="history-search" placeholder="Search password history..." 
+            style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(0, 242, 255, 0.2); border-radius: 12px; color: white; outline: none; font-size: 0.9rem;">
+    </div>
+
+    <div id="history-list" class="history-list" style="max-height: 60vh; overflow-y: auto; padding-right: 5px;">
+        </div>
+    
+    <div id="empty-state" class="empty-state hidden" style="text-align: center; padding: 3rem 0; color: var(--text-dim);">
+        <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;">📂</div>
+        <p>No secure entries found in vault</p>
+    </div>
+
+    <footer style="margin-top: 2rem; text-align: center; font-size: 0.7rem; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase;">
+        © All Rights Reserved to Yash Skyline
+    </footer>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
